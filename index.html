@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>HealthV MVP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#F4F5F7;color:#1F2937;min-height:100vh}
+  .header{background:linear-gradient(135deg,#0D2B55 0%,#0A7B6B 100%);padding:20px 32px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+  .header-inner{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto}
+  .header-title{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.5px}
+  .header-title span{color:#5EEAD4;font-weight:400}
+  .header-sub{font-size:12px;color:#99F6E4;margin-top:2px}
+  .header-badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{padding:4px 12px;border-radius:20px;background:rgba(255,255,255,0.15);color:#E0FDFA;font-size:11px;font-weight:600}
+  .main{max-width:1200px;margin:0 auto;padding:24px}
+  .persona-tabs{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+  .ptab{padding:10px 20px;border-radius:12px;cursor:pointer;font-weight:700;font-size:14px;border:2px solid;transition:all .2s;user-select:none}
+  .section-header{margin-bottom:16px;padding:12px 20px;background:#fff;border-radius:12px;border:1px solid #E5E7EB;display:flex;align-items:center;gap:12px}
+  .section-header .ico{font-size:22px}
+  .section-header .stitle{font-size:15px;font-weight:700;color:#0D2B55}
+  .section-header .ssub{font-size:12px;color:#6B7280}
+  .card{background:#fff;border-radius:12px;border:1px solid #E5E7EB;box-shadow:0 2px 8px rgba(0,0,0,0.06);padding:20px 24px;margin-bottom:16px}
+  .nav-item{padding:10px 16px;border-radius:10px;cursor:pointer;margin-bottom:6px;font-size:13px;transition:all .15s;border-left:4px solid transparent;user-select:none}
+  .feature-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;padding:8px 12px;border-radius:8px;font-size:13px;color:#374151}
+  .feature-num{font-weight:700;min-width:20px;flex-shrink:0}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .info-box{padding:12px 16px;border-radius:8px;border-left:3px solid}
+  .info-label{font-size:11px;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:1px}
+  .info-text{font-size:12px;color:#374151;line-height:1.5}
+  .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;border:1px solid;white-space:nowrap}
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .kpi-card{padding:14px 16px;border-radius:10px;border:1px solid}
+  .kpi-label{font-size:11px;color:#6B7280;margin-bottom:4px}
+  .kpi-val{font-size:20px;font-weight:800}
+  .kpi-trend{font-size:11px;color:#9CA3AF;margin-top:2px}
+  .feasibility-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .feas-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:10px;border:1px solid #E5E7EB}
+  .feas-ico{font-size:18px;flex-shrink:0;margin-top:2px}
+  .feas-name{font-size:13px;font-weight:700;color:#1F2937;margin-bottom:4px}
+  .feas-note{font-size:12px;color:#6B7280;line-height:1.5}
+  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .sum-card{padding:20px;border-radius:12px;text-align:center;border:1px solid}
+  .sum-num{font-size:32px;font-weight:800}
+  .sum-label{font-size:13px;font-weight:600;margin-top:4px}
+  .wtp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .wtptab{padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;border:2px solid transparent;transition:all .15s;user-select:none}
+  .wtp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .wtp-mini{padding:14px;border-radius:10px;border:1px solid}
+  .wtp-mini-label{font-size:11px;color:#6B7280;margin-bottom:4px}
+  .wtp-mini-val{font-size:14px;font-weight:700}
+  .barrier-item,.tactic-item{display:flex;gap:8px;padding:7px 12px;margin-bottom:6px;border-radius:8px;font-size:12px;color:#374151}
+  .pay-box{margin-top:12px;padding:12px 16px;background:#E8EFF8;border-radius:8px;border-left:3px solid #1A4A8A;font-size:12px}
+  .pay-box b{color:#1A4A8A}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{padding:8px 12px;color:#fff;text-align:left;font-weight:700;white-space:nowrap;background:#0D2B55}
+  td{padding:8px 12px;color:#374151;border-bottom:1px solid #F3F4F6}
+  tr:nth-child(even) td{background:#F9FAFB}
+  tr:hover td{background:#EBF2FA;cursor:pointer}
+  .footer{margin-top:32px;padding:16px 20px;background:#0D2B55;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .footer-left{color:#99F6E4;font-size:12px}
+  .footer-right{display:flex;gap:8px;flex-wrap:wrap}
+  .footer-tag{padding:4px 10px;border-radius:20px;background:rgba(255,255,255,0.1);color:#E0FDFA;font-size:11px}
+  .view{display:none}
+  .view.active{display:block}
+  .two-panel{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:flex-start}
+  @media(max-width:768px){
+    .two-panel{grid-template-columns:1fr}
+    .kpi-grid,.wtp-kpi{grid-template-columns:1fr 1fr}
+    .info-grid{grid-template-columns:1fr}
+    .feasibility-grid{grid-template-columns:1fr}
+    .summary-grid{grid-template-columns:1fr}
+    .header-badges{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">HealthV <span>MVP</span></div>
+      <div class="header-sub">Dual-Track: IoT Wearable + Contactless (rPPG / WiFi CSI) · FHIR R4 · Blockchain</div>
+    </div>
+    <div class="header-badges">
+      <span class="badge">✅ FHIR R4</span>
+      <span class="badge">🔗 Blockchain</span>
+      <span class="badge">🧠 AI</span>
+      <span class="badge">⚖️ ISO 42001</span>
+    </div>
+  </div>
+</div>
+<div class="main">
+  <div class="persona-tabs" id="personaTabs"></div>
+  <div class="section-header">
+    <div class="ico" id="sIco"></div>
+    <div>
+      <div class="stitle" id="sTitle"></div>
+      <div class="ssub" id="sSub"></div>
+    </div>
+  </div>
+  <div class="view active" id="view-patient"></div>
+  <div class="view" id="view-doctor"></div>
+  <div class="view" id="view-manager"></div>
+  <div class="view" id="view-vendor"></div>
+  <div class="view" id="view-wtp"></div>
+  <div class="footer">
+    <div class="footer-left">HealthV MedTech · MVP Design v1.0 · Tháng 3/2026 · Bảo mật nội bộ</div>
+    <div class="footer-right">
+      <span class="footer-tag">Think Big</span><span class="footer-tag">Do Small</span>
+      <span class="footer-tag">Do Fast</span><span class="footer-tag">Be Groundbreaking</span>
+    </div>
+  </div>
+</div>
+<script>
+const PERSONAS=[
+  {id:"patient",label:"👤 Bệnh nhân",color:"#0A7B6B"},
+  {id:"doctor",label:"🩺 Bác sĩ",color:"#1A4A8A"},
+  {id:"manager",label:"🏥 Quản lý BV",color:"#7A2080"},
+  {id:"vendor",label:"🔧 HealthV",color:"#C05000"},
+  {id:"wtp",label:"💰 Khả năng chi trả",color:"#1A6B3A"}
+];
+const SEC={
+  patient:{ico:"👤",title:"Trải nghiệm Bệnh nhân — App Patient & Family",sub:"Hành trình từ onboarding → đo liệu hằng ngày → nhận cảnh báo → báo cáo sức khỏe"},
+  doctor:{ico:"🩺",title:"Trải nghiệm Bác sĩ — Clinician Dashboard",sub:"Từ triage sáng → xem chi tiết BN → tích hợp workflow phòng khám → OSA screening"},
+  manager:{ico:"🏥",title:"Trải nghiệm Quản lý BV — Admin & Compliance",sub:"KPI vận hành → compliance ISO 27001 → tích hợp HIS/LIS → audit Blockchain"},
+  vendor:{ico:"🔧",title:"Góc nhìn HealthV — Khả thi & Vận hành thực tế",sub:"Checklist kỹ thuật: Sẵn sàng / Cần điều chỉnh / Hoãn lại — thực tế, không màu hồng"},
+  wtp:{ico:"💰",title:"Phân tích Khả năng Chi trả — Theo nhóm khách hàng",sub:"WTP theo segment: rào cản mua hàng thực tế, chiến thuật chuyển đổi, LTV/CAC"}
+};
+const PS=[
+  {id:"onboard",title:"Khởi tạo hồ sơ",track:"Cả 2 track",core:true,
+   fields:["Họ tên, tuổi, giới tính, CMND/CCCD","Bệnh mạn tính hiện có (THA / ĐTĐ / OSA / tim mạch / khác)","Danh sách thuốc đang dùng (tên thuốc, liều, tần suất)","Bác sĩ phụ trách (tên, SĐT, phòng khám)","Người thân khẩn cấp ≥2 (tên, SĐT, quan hệ)","Chọn gói dịch vụ và phương thức thanh toán","Ký Consent + Privacy Policy (Blockchain-backed)"],
+   notes:"DPIA bắt buộc trước khi thu bất kỳ dữ liệu nào. Consent ký số lưu hash trên Polygon.",
+   risk:"Blockchain consent cần UX đơn giản — NCT không hiểu 'digital signature'. Giải pháp: OTP Zalo xác nhận thay thế ký số phức tạp."},
+  {id:"rppg",title:"rPPG Selfie Hằng ngày",track:"Track 2 (Contactless)",core:false,
+   fields:["Hướng dẫn: ngồi yên, ánh sáng đủ, camera trước mặt 30–40cm","Quay 30 giây — real-time feedback nếu ánh sáng kém / mặt che khuất","Kết quả HR (bpm) + RR (brpm) sau 5 giây xử lý","Signal quality indicator: Tốt / Trung bình / Cần đo lại","So sánh với trung bình 7 ngày trước → Trending arrow","Cảnh báo nếu HR >130 bpm hoặc RR >24 brpm — gợi ý đo lại bằng thiết bị"],
+   notes:"SpO2 qua rPPG: CHỈ hiển thị nếu skin tone phù hợp (Fitzpatrick I–III). Không hiển thị cho da tối — thay bằng nhắc nhở đeo O2Ring.",
+   risk:"Da tối Fitzpatrick IV–V (phổ biến VN miền Nam/Trung): sai số SpO2 tăng. MVP chỉ dùng rPPG cho HR + RR, không dùng SpO2."},
+  {id:"device",title:"Đo bằng thiết bị IoT",track:"Track 1 (Wearable)",core:true,
+   fields:["Ghép đôi lần đầu: Bluetooth scan → chọn thiết bị → tự động pair","Nhắc đo theo lịch: sáng (sau thức dậy 30 phút), tối (trước ngủ)","Đo huyết áp (Omron M3): hướng dẫn tư thế → đo → kết quả tức thì","Đo đường huyết (Accu-Chek): nhắc nhập bối cảnh (trước/sau ăn, lúc nào)","Đeo O2Ring trước ngủ: hướng dẫn đeo ngón trỏ → sync sáng hôm sau","Kết quả hiển thị: số liệu + màu xanh/vàng/đỏ + so sánh hôm qua"],
+   notes:"BN lớn tuổi cần UX cực kỳ đơn giản: font size ≥18pt, nút lớn, không nhiều bước. Thiết kế 'one-tap measurement'.",
+   risk:"NCT >70 tuổi gặp khó với Bluetooth pairing. Giải pháp: Điều dưỡng setup lần đầu tại nhà (phí onboarding service 200k)."},
+  {id:"wifi",title:"WiFi CSI Ban đêm",track:"Track 2 (Contactless)",core:false,
+   fields:["Setup một lần: quét WiFi → chọn router tương thích → cài Raspberry Pi kit","Tự động thu CSI khi BN trong phòng ngủ sau 22:00","Sáng: báo cáo nhịp thở trung bình đêm + pattern bất thường","Fall detection: alert ngay nếu phát hiện té ngã (confidence >0.8)","ICA mode: nếu 2 người ngủ cùng phòng — chọn 'Monitor 1 người' hoặc 'Cả 2'"],
+   notes:"Điều kiện tiên quyết: Router MIMO ≥2 anten + Raspberry Pi 4B kit (~1,5 triệu). HealthV cung cấp kit cho thuê 100k/tháng.",
+   risk:"Router MIMO chưa phổ biến ở vùng nông thôn VN. MVP chỉ offer tính năng này cho BN đô thị trong gói Sleep+Cardio."},
+  {id:"alert",title:"Nhận cảnh báo & Phản hồi",track:"Cả 2 track",core:true,
+   fields:["Push notification phân cấp: Xanh (thông tin) / Vàng (chú ý) / Đỏ (khẩn cấp)","Alert đỏ: rung + âm thanh + popup full-screen không tắt được","Hướng dẫn xử lý ngay trong notification: 'Ngồi nghỉ, thở sâu, đo lại sau 10 phút'","Nút: 'Tôi ổn' | 'Cần hỗ trợ' | 'Gọi BS ngay'","Smart Contract bước 1–3: gia đình được thông báo nếu BN không phản hồi trong 60s","Lịch sử alert: xem lại tất cả alert trong 30 ngày"],
+   notes:"Smart Contract chạy độc lập — không phụ thuộc BN phản hồi. Blockchain record timestamp bất biến.",
+   risk:"False positive alert làm BN lo lắng không cần thiết → mất tin tưởng. Cross-validation ≥2 nguồn bắt buộc trước khi trigger alert đỏ."},
+  {id:"report",title:"Báo cáo & Dashboard cá nhân",track:"Cả 2 track",core:true,
+   fields:["Tổng quan tuần: HA trung bình + trend, glucose pattern, SpO2 đêm, HR","Biểu đồ 7/14/30 ngày — swipe để chuyển kỳ","Báo cáo tháng PDF: tự động tạo, gửi email/Zalo cho BN + BS","Adherence score: % ngày đo đủ trong tháng + thuốc đúng lịch","Sleep report (nếu có O2Ring): ODI, T90%, LSpO2, nhận xét OSA risk","Nút: 'Chia sẻ với BS' → gửi trực tiếp vào dashboard BS"],
+   notes:"PDF báo cáo tháng là yếu tố retention mạnh nhất theo nghiên cứu RPM — BN thấy tiến triển → churn giảm.",
+   risk:"Báo cáo quá phức tạp NCT không hiểu. Cần 2 version: 'đơn giản' (3 số lớn + màu sắc) và 'chi tiết' (cho BS)."}
+];
+const DS=[
+  {id:"panel",title:"Bảng điều khiển danh sách BN",core:true,
+   features:["List BN theo mức độ ưu tiên: Đỏ (khẩn) → Cam → Vàng → Xanh","Filter: theo gói dịch vụ / bệnh lý / mức alert / adherence thấp","Search: tìm BN theo tên, SĐT, mã BN","Mỗi BN: avatar + tên + tuổi + chỉ số quan trọng nhất hôm nay + badge alert","Quick action: gọi điện / nhắn Zalo / xem chi tiết / ghi chú lâm sàng","Load tối đa 200 BN — phân trang nếu nhiều hơn"],
+   notes:"BS không nên phải xem 200 BN mỗi sáng — Triage AI tự động đẩy ca cần xem lên đầu.",
+   feas:"✅ Khả thi",risk:"BS bị overload nếu false positive nhiều → mất niềm tin vào hệ thống. Phải tune threshold cùng BS trước POC."},
+  {id:"detail",title:"Hồ sơ chi tiết từng BN",core:true,
+   features:["Vital trend chart: HA / glucose / HR / SpO2 — 7/14/30/90 ngày","rPPG data overlay: HR buổi sáng từ Track 2 hiển thị cùng Track 1","WiFi CSI: breathing pattern ban đêm dạng heatmap theo giờ","Alert history: timeline tất cả cảnh báo + response time + action taken","Medication adherence: % tuần/tháng + pattern bỏ thuốc","AI Risk Score: CardioRisk 0–100 + SHAP explanation (vì sao score cao)","Ghi chú lâm sàng: BS ghi tự do + tag ICD-10","Nút: Chỉ định đo thêm / Điều chỉnh alert threshold / Refer chuyên khoa"],
+   notes:"SHAP explanation bắt buộc — BS phải hiểu TẠI SAO AI đưa ra risk score, không chỉ là con số.",
+   feas:"✅ Khả thi",risk:"Quá nhiều thông tin → cognitive overload. UX cần information hierarchy rõ ràng: 3 số quan trọng nhất → detail on tap."},
+  {id:"workflow",title:"Tích hợp vào workflow khám",core:true,
+   features:["Medisoft connector: Pull lịch sử khám → hiển thị trong HealthV sidebar","Pre-consultation brief: tóm tắt 1 trang trước mỗi buổi tái khám","Post-consultation: BS cập nhật phác đồ → push sang app BN tự động","Tele-consult: video call 1-click trong app (không cần app khác)","E-prescription reminder: nhắc BN uống thuốc theo đơn BS vừa kê","Referral: generate FHIR referral document gửi BV/chuyên khoa"],
+   notes:"Medisoft integration POC: read-only. Ghi ngược vào Medisoft từ Scale phase — không làm trong POC để tránh rủi ro.",
+   feas:"⚠️ Phụ thuộc API key Medisoft",risk:"BS không dùng dashboard nếu workflow tốn thêm >2 phút/ngày. Phải thiết kế để BS xem trong 30 giây/BN."},
+  {id:"osakpi",title:"Sàng lọc OSA & Báo cáo chuyên khoa",core:false,
+   features:["OSA screening report tự động: STOP-BANG score + ODI + T90% + WiFi CSI pattern","Risk classification: Low / Intermediate / High OSA risk","Recommendation: 'Cân nhắc PSG' / 'Điều chỉnh phác đồ THA' / 'Refer ENT'","Export PDF chuyên khoa: dành cho BS hô hấp hoặc BS gây mê trước phẫu thuật","Billing: 350k/lần sàng lọc — tự động tạo hóa đơn sau khi BS confirm report"],
+   notes:"Đây là revenue stream B2B quan trọng — phòng khám Tim mạch / Nội tiết / Đa khoa có thể bán dịch vụ sàng lọc OSA cho BN.",
+   feas:"✅ Khả thi",risk:"BS cần training để đọc và giải thích OSA report. HealthV cần cung cấp CME material."}
+];
+const MS=[
+  {id:"bizops",title:"Dashboard vận hành — Quản lý BV",
+   kpis:[
+     {name:"BN active đang theo dõi",value:"247",trend:"+12 tuần này",color:"#0A7B6B"},
+     {name:"Readmission 30 ngày",value:"8.3%",trend:"-3.1% vs tháng trước",color:"#1A6B3A"},
+     {name:"Alert response time BS",value:"18 phút avg",trend:"Target <30 phút ✅",color:"#1A4A8A"},
+     {name:"Adherence rate BN",value:"74%",trend:"Cần cải thiện (target 80%)",color:"#C05000"},
+     {name:"MRR từ gói BN",value:"48,5tr/tháng",trend:"+8,2 triệu vs tháng trước",color:"#0A7B6B"},
+     {name:"NPS BN",value:"42",trend:"+5 vs Q1",color:"#1A4A8A"}
+   ],
+   features:["Drill-down theo khoa / BS phụ trách / loại bệnh","Export báo cáo tháng cho Ban Giám đốc (PDF tự động)","Cảnh báo: BN readmission trong 30 ngày → phân tích nguyên nhân","Blockchain audit: xem toàn bộ audit trail bất kỳ BN khi cần pháp lý"],
+   feas:"✅ Khả thi — aggregate từ FHIR data + Blockchain audit log",
+   risk:"Privacy: quản lý BV xem aggregate, KHÔNG xem chi tiết hồ sơ từng BN (chỉ BS phụ trách mới xem được)."},
+  {id:"integration",title:"Quản lý tích hợp HIS/LIS/PACS",kpis:[],
+   features:["Status connector: HIS (Medisoft) — Last sync: 2 phút trước ✅","LIS sync: HbA1c / lipid / creatinine — auto-pull sau khi có kết quả","Error log: khi sync lỗi → alert IT ngay + retry tự động sau 5 phút","API health dashboard: uptime, latency, error rate theo ngày/tuần","Patient matching: đảm bảo BN HealthV = đúng BN trong Medisoft (CMND match)"],
+   feas:"⚠️ POC: chỉ Medisoft read-only. LIS và PACS từ Scale phase.",
+   risk:"Patient matching lỗi là rủi ro lâm sàng nghiêm trọng. Cần manual verification lần đầu cho 100% BN POC."},
+  {id:"compliance",title:"Compliance & Audit (ISO 27001 / Pháp lý)",kpis:[],
+   features:["DPIA status: hoàn thành ✅ / chưa — hiển thị rõ trước khi POC launch","Consent tracker: % BN đã ký consent hợp lệ","Data residency monitor: tất cả data trong VNG/Viettel Cloud VN ✅","Access log: ai truy cập dữ liệu BN nào, lúc nào — Blockchain-backed","Incident tracker: data breach / alert sai / hệ thống down","ISO 27001 readiness score: tiến độ chuẩn bị chứng nhận"],
+   feas:"✅ Khả thi — Blockchain audit trail tự động cung cấp hầu hết dữ liệu này",
+   risk:"Nhiều BV tư chưa quen ISO 27001 — cần HealthV hỗ trợ đào tạo IT staff."}
+];
+const FC=[
+  {area:"Kỹ thuật rPPG",s:"⚠️",note:"HR+RR: khả thi. SpO2+BP: chỉ trending, không lâm sàng. Cần validation cohort VN da tối Fitzpatrick IV–V."},
+  {area:"WiFi CSI Setup",s:"⚠️",note:"Phụ thuộc router MIMO — chỉ offer cho BN đô thị có router phù hợp trong MVP. Raspberry Pi kit cho thuê 100k/tháng."},
+  {area:"ABS Technology",s:"❌",note:"Chưa có sản phẩm y tế grade thương mại. Đưa vào R&D 2028, KHÔNG đưa vào MVP POC 2026."},
+  {area:"BLE Device Integration",s:"✅",note:"Omron + Accu-Chek + Viatom O2Ring: SDK sẵn có, BLE ổn định, có thể build trong 2–3 sprint."},
+  {area:"FHIR R4 Server",s:"✅",note:"HAPI FHIR Server open source — deploy trên VNG Cloud trong 1 sprint. Multi-tenant từ đầu."},
+  {area:"Blockchain Polygon PoS",s:"✅",note:"Gas cost <$0.001/tx. Deploy trong 1 sprint. Smart Contract emergency 3 bước: khả thi hoàn toàn."},
+  {area:"Smart Contract Gọi 115",s:"❌",note:"Chưa có API 115 của Bộ Y tế. Bước 4 (SMS/Zalo): khả thi. Gọi 115 tự động: chờ nghị định hướng dẫn Luật AI VN."},
+  {area:"HIS Medisoft Read-only",s:"✅",note:"REST API có tài liệu. Cần API key từ Medisoft — đàm phán trong giai đoạn BD với phòng khám."},
+  {area:"LIS / PACS Integration",s:"⚠️",note:"Scale phase Q2–Q3/2027. MVP chưa cần — sẽ làm manual sync hoặc nurse nhập kết quả xét nghiệm."},
+  {area:"AI CardioRisk Model",s:"⚠️",note:"POC 2026: rule-based alerts (không cần ML training). AI model V2 train trên dữ liệu VN từ 2027."},
+  {area:"Federated Learning",s:"❌",note:"Cần ≥10 institutions + 2.000 BN. Lộ trình 2027–2028. Không đưa vào MVP."},
+  {area:"iOS + Android App",s:"✅",note:"React Native — 1 codebase cho cả 2 nền tảng. Target: Android trước (phổ biến hơn tại VN), iOS sau."},
+  {area:"DPIA + Pháp lý",s:"⚠️",note:"Phải hoàn thành TRƯỚC khi onboard BN đầu tiên. Cần thuê luật sư y tế số — không tự làm."},
+  {area:"Số đăng ký BYT thiết bị",s:"⚠️",note:"Omron + Accu-Chek: đã có. O2Ring/Viatom: cần kiểm tra. Nếu chưa có: HealthV làm nhà nhập khẩu ủy quyền (~2–4 tháng)."}
+];
+const WG=[
+  {seg:"NCT 60+ thu nhập thấp (<5tr/tháng)",ability:"Rất hạn chế — phụ thuộc BHYT và con cái",pay:"Con cái trả thay; gói WiFi Basic không thiết bị",wtp:"99–149k/tháng",pkg:"🌿 WiFi Basic",price:"149k",ltv:"~1,0 triệu",cac:"60k",
+   barriers:["Không quen smartphone","Cần con cái hỗ trợ setup","Lo ngại 'máy móc theo dõi'"],
+   tactics:["Marketing đến con cái, không phải NCT","UX cực kỳ đơn giản — 1 nút selfie","Demo thực tế tại phòng khám — cho dùng thử 2 tuần miễn phí"]},
+  {seg:"Trung niên 45–60t, trung lưu (10–20tr/tháng)",ability:"Trả OOP tốt nếu thấy giá trị rõ ràng",pay:"Tự trả; đôi khi bảo hiểm tư nhân chi trả 1 phần",wtp:"299–499k/tháng",pkg:"📱 IoT Standard → Sleep+Cardio",price:"299–599k",ltv:"~2,5–5,1 triệu",cac:"100–160k",
+   barriers:["Chưa tin AI y tế","Lo máy đo sai","Ngại chia sẻ dữ liệu"],
+   tactics:["BS giới thiệu trực tiếp — trust transfer","Kết quả đo so với máy BV → chứng minh độ chính xác","Báo cáo tháng có logo BS phụ trách"]},
+  {seg:"THA/ĐTĐ biến chứng, thu nhập khá (>20tr/tháng)",ability:"Trả Premium không ngại — lo biến chứng cao hơn lo chi phí",pay:"Tự trả OOP; bảo hiểm tư nhân tiềm năng",wtp:"799k–1,5tr/tháng",pkg:"💊 Diabetes Full / Post-Acute",price:"1.199–2.299k",ltv:"~10–19 triệu",cac:"200–250k",
+   barriers:["Đã dùng nhiều app sức khỏe, không thấy hiệu quả","BS chưa yêu cầu dùng","Thiết bị CGM đắt"],
+   tactics:["Chuyên gia Tim mạch / Nội tiết prescribe như prescribe thuốc","Evidence: HbA1c giảm X% sau 3 tháng — case study thực","Gói bundle 3 tháng upfront giảm 15% — giảm churn"]},
+  {seg:"Gia đình có NCT ở xa (con cái 30–45t)",ability:"Sẵn sàng trả cao — lo lắng cho bố mẹ là động lực mạnh nhất",pay:"Con cái trả 100%; quyết định mua trong vài ngày",wtp:"799k–1,2tr/tháng",pkg:"👨‍👩‍👧 Family Care",price:"799k",ltv:"~6,8 triệu",cac:"180–220k",
+   barriers:["Bố mẹ không chịu dùng","Lo ngại privacy của bố mẹ","Setup kỹ thuật phức tạp"],
+   tactics:["Con cái setup giúp — HealthV hỗ trợ remote onboarding","Family dashboard riêng cho con không xem quá nhiều chi tiết bố mẹ","WiFi CSI: bố mẹ không cần làm gì — chỉ ngủ bình thường"]},
+  {seg:"Hậu xuất viện tim mạch / đột quỵ",ability:"Chi phí cao chấp nhận được — đã chi >50–200 triệu tiền viện",pay:"Gia đình đồng chi trả; BHYT tiềm năng tương lai",wtp:"2–3tr/tháng (90 ngày đầu)",pkg:"🏥 Post-Acute Bundle",price:"2.299k × 3 tháng",ltv:"~6,9 triệu",cac:"0k (BV partner)",
+   barriers:["BV xuất viện không giới thiệu","Không biết dịch vụ tồn tại","Mệt mỏi sau điều trị, không muốn học tool mới"],
+   tactics:["Partnership với BV: discharge nurse giới thiệu khi xuất viện","Bộ thiết bị giao tận nhà trong 24h sau xuất viện","BS BV giao ca cho BS HealthV — không để BN tự tìm BS mới"]},
+  {seg:"Phòng khám tư nhân (B2B)",ability:"OPEX budget có; ROI phải rõ ràng trong 3 tháng đầu",pay:"SaaS license + revenue share; quyết định bởi GĐ phòng khám",wtp:"3–6tr/tháng + 20% RS",pkg:"🏨 B2B Clinic SaaS",price:"4tr + 20% RS",ltv:"~48 triệu (12 tháng)",cac:"2,5 triệu",
+   barriers:["IT staff không có / yếu","BS không chịu học tool mới","Lo ngại dữ liệu BN bị lộ"],
+   tactics:["1 BS champion — tìm người đam mê tech trong phòng khám","HealthV onboard toàn bộ, không để phòng khám tự làm IT","Pilot miễn phí 1 tháng — đo ROI trước khi ký hợp đồng"]},
+  {seg:"Bệnh viện tư — Enterprise",ability:"Budget lớn; quyết định tập thể 3–6 tháng; cần ISO 27001",pay:"Annual contract; per-patient fee; tender process",wtp:"50–80k/BN/tháng + 20tr platform",pkg:"🏦 B2B Enterprise",price:"Per-patient + platform",ltv:">400tr/năm/BV",cac:"10–15 triệu",
+   barriers:["Procurement process dài","Cần ISO 27001 trước khi ký","HIS integration phức tạp","Board approval cần case study"],
+   tactics:["Case study từ POC phòng khám nhỏ → pitch BV lớn","ISO 27001 cert Q2/2027 = unlock deal","Proof of concept 3 tháng free trial tại 1 khoa"]}
+];
+
+// STATE
+let persona="patient",activeP="onboard",activeD="panel",activeM="bizops",activeW=0;
+
+// HELPERS
+function el(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const[k,v]of Object.entries(attrs||{})){
+    if(k==='style')Object.assign(e.style,v);
+    else if(k.startsWith('on'))e[k]=v;
+    else e.setAttribute(k,v);
+  }
+  for(const c of kids.flat()){
+    if(c==null)continue;
+    e.appendChild(typeof c==='string'?document.createTextNode(c):c);
+  }
+  return e;
+}
+const div=(a,...k)=>el('div',a,...k);
+const span=(a,...k)=>el('span',a,...k);
+const card=(...k)=>div({class:'card'},...k);
+function tagEl(text,color){return span({class:'tag',style:{background:color+'22',color,borderColor:color+'44'}},text);}
+function frow(text,num,bg){
+  return div({class:'feature-row',style:{background:bg}},
+    span({class:'feature-num',style:{color:'#0A7B6B'}},num+'.'),
+    document.createTextNode(' '+text));
+}
+function ibox(label,text,bg,bc){
+  return div({class:'info-box',style:{background:bg,borderLeftColor:bc}},
+    div({class:'info-label',style:{color:bc}},label),
+    div({class:'info-text'},text));
+}
+
+// PATIENT VIEW
+function buildPNav(){
+  const nav=div({class:'left-nav'});
+  for(const s of PS){
+    const a=s.id===activeP;
+    const it=div({class:'nav-item',style:{background:a?'#0A7B6B':'#F4F5F7',color:a?'#fff':'#374151',fontWeight:a?700:400,borderLeftColor:a?'#07574B':'transparent'}},
+      s.title,s.core?span({style:{marginLeft:'6px',color:a?'#A7F3D0':'#0A7B6B',fontSize:'10px'}},'●CORE'):null);
+    it.onclick=()=>{activeP=s.id;render();};
+    nav.appendChild(it);
+  }
+  return nav;
+}
+function buildPContent(){
+  const s=PS.find(x=>x.id===activeP);
+  return card(
+    div({style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'14px'}},
+      div({},el('h3',{style:{margin:'0 0 6px',color:'#0D2B55',fontSize:'18px'}},s.title),
+        div({style:{display:'flex',gap:'8px',marginTop:'4px'}},tagEl(s.track,'#1A4A8A'),s.core?tagEl('MVP CORE','#0A7B6B'):null)),
+      span({style:{fontSize:'22px'}},s.notes.includes('DPIA')||s.notes.includes('khả thi')?'✅':'⚠️')
+    ),
+    div({style:{marginBottom:'14px'}},
+      div({style:{fontSize:'12px',fontWeight:700,color:'#6B7280',marginBottom:'8px',textTransform:'uppercase',letterSpacing:'1px'}},'Tính năng chi tiết'),
+      ...s.fields.map((f,i)=>frow(f,i+1,'#F9FAFB'))
+    ),
+    div({class:'info-grid'},
+      ibox('GHI CHÚ LÂM SÀNG',s.notes,'#E6F5F3','#0A7B6B'),
+      ibox('RỦI RO & GIẢI PHÁP',s.risk,'#FFF0E6','#C05000')
+    )
+  );
+}
+
+// DOCTOR VIEW
+function buildDNav(){
+  const nav=div({class:'left-nav'});
+  for(const s of DS){
+    const a=s.id===activeD;
+    const it=div({class:'nav-item',style:{background:a?'#1A4A8A':'#F4F5F7',color:a?'#fff':'#374151',fontWeight:a?700:400,borderLeftColor:a?'#0D2B55':'transparent'}},
+      s.title,s.core?span({style:{marginLeft:'6px',color:a?'#BAE6FD':'#1A4A8A',fontSize:'10px'}},'●CORE'):null);
+    it.onclick=()=>{activeD=s.id;render();};
+    nav.appendChild(it);
+  }
+  return nav;
+}
+function buildDContent(){
+  const s=DS.find(x=>x.id===activeD);
+  return card(
+    div({style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'14px'}},
+      div({},el('h3',{style:{margin:'0 0 6px',color:'#0D2B55',fontSize:'18px'}},s.title),
+        div({style:{marginTop:'4px'}},tagEl(s.core?'MVP CORE':'Phase 2',s.core?'#1A4A8A':'#6B7280'))),
+      span({style:{fontSize:'13px',color:s.feas.includes('✅')?'#1A6B3A':'#C05000',fontWeight:700}},s.feas)
+    ),
+    ...s.features.map((f,i)=>frow(f,i+1,'#F0F4FF')),
+    div({class:'info-grid',style:{marginTop:'12px'}},
+      ibox('GHI CHÚ TRIỂN KHAI',s.notes,'#EBF2FA','#1A4A8A'),
+      ibox('RỦI RO THỰC VẬN HÀNH',s.risk,'#FFF0E6','#C05000')
+    )
+  );
+}
+
+// MANAGER VIEW
+function buildMNav(){
+  const nav=div({class:'left-nav'});
+  for(const s of MS){
+    const a=s.id===activeM;
+    const it=div({class:'nav-item',style:{background:a?'#7A2080':'#F4F5F7',color:a?'#fff':'#374151',fontWeight:a?700:400,borderLeftColor:a?'#500060':'transparent'}},s.title);
+    it.onclick=()=>{activeM=s.id;render();};
+    nav.appendChild(it);
+  }
+  return nav;
+}
+function buildMContent(){
+  const s=MS.find(x=>x.id===activeM);
+  const kids=[el('h3',{style:{margin:'0 0 14px',color:'#0D2B55',fontSize:'18px'}},s.title)];
+  if(s.kpis&&s.kpis.length){
+    kids.push(div({class:'kpi-grid'},...s.kpis.map(k=>
+      div({class:'kpi-card',style:{background:k.color+'11',borderColor:k.color+'33'}},
+        div({class:'kpi-label'},k.name),
+        div({class:'kpi-val',style:{color:k.color}},k.value),
+        div({class:'kpi-trend'},k.trend)))));
+  }
+  kids.push(...s.features.map((f,i)=>frow(f,i+1,'#F5EBF8')));
+  kids.push(div({class:'info-grid',style:{marginTop:'12px'}},
+    ibox('KHUYẾN NGHỊ TRIỂN KHAI',s.feas,'#F5EBF8','#7A2080'),
+    ibox('RỦI RO QUẢN LÝ',s.risk,'#FDE8EB','#8B1A1A')));
+  return card(...kids);
+}
+
+// VENDOR VIEW
+function buildVendor(){
+  const bgMap={'✅':'#F0FDF4','⚠️':'#FFFBEB','❌':'#FEF2F2'};
+  const ok=FC.filter(c=>c.s==='✅').length, warn=FC.filter(c=>c.s==='⚠️').length, no=FC.filter(c=>c.s==='❌').length;
+  return div({},
+    card(
+      el('h3',{style:{margin:'0 0 4px',color:'#0D2B55',fontSize:'18px'}},'Checklist Khả thi Vận hành — HealthV POC 2026'),
+      div({style:{fontSize:'13px',color:'#6B7280',marginBottom:'16px'}},'Đánh giá thực tế từng component trước khi cam kết với khách hàng'),
+      div({class:'feasibility-grid'},...FC.map(c=>
+        div({class:'feas-item',style:{background:bgMap[c.s]}},
+          div({class:'feas-ico'},c.s),
+          div({},div({class:'feas-name'},c.area),div({class:'feas-note'},c.note)))))
+    ),
+    div({class:'summary-grid'},...[
+      {label:'✅ Sẵn sàng POC',count:ok,color:'#1A6B3A',bg:'#E8F5EE'},
+      {label:'⚠️ Cần điều chỉnh',count:warn,color:'#C05000',bg:'#FFF0E6'},
+      {label:'❌ Hoãn lại',count:no,color:'#8B1A1A',bg:'#FDE8EB'}
+    ].map(s=>div({class:'sum-card',style:{background:s.bg,borderColor:s.color+'33'}},
+      div({class:'sum-num',style:{color:s.color}},String(s.count)),
+      div({class:'sum-label',style:{color:s.color}},s.label))))
+  );
+}
+
+// WTP VIEW
+function buildWTP(){
+  const g=WG[activeW];
+  const tabs=div({class:'wtp-tabs'},...WG.map((x,i)=>{
+    const a=i===activeW;
+    const btn=div({class:'wtptab',style:{background:a?'#1A6B3A':'#F4F5F7',color:a?'#fff':'#374151',borderColor:a?'#1A6B3A':'transparent'}},
+      x.seg.split(',')[0].replace(/[()]/g,'').trim());
+    btn.onclick=()=>{activeW=i;render();};
+    return btn;
+  }));
+  const kpis=div({class:'wtp-kpi'},...[
+    {label:'Gói phù hợp',value:g.pkg,color:'#0A7B6B'},
+    {label:'Giá/tháng',value:g.price,color:'#1A4A8A'},
+    {label:'LTV',value:g.ltv,color:'#1A6B3A'},
+    {label:'CAC',value:g.cac,color:'#7A2080'}
+  ].map(k=>div({class:'wtp-mini',style:{background:k.color+'11',borderColor:k.color+'22'}},
+    div({class:'wtp-mini-label'},k.label),
+    div({class:'wtp-mini-val',style:{color:k.color}},k.value))));
+  const twocol=div({style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'12px'}},
+    div({},
+      div({style:{fontSize:'12px',fontWeight:700,color:'#8B1A1A',marginBottom:'8px'}},'⚠️ RÀO CẢN MUA HÀNG'),
+      ...g.barriers.map(b=>div({class:'barrier-item',style:{background:'#FDE8EB'}},span({style:{color:'#8B1A1A'}},'\u2715'),document.createTextNode(' '+b)))),
+    div({},
+      div({style:{fontSize:'12px',fontWeight:700,color:'#1A6B3A',marginBottom:'8px'}},'✅ CHIẾN THUẬT CHUYỂN ĐỔI'),
+      ...g.tactics.map(t=>div({class:'tactic-item',style:{background:'#E8F5EE'}},span({style:{color:'#1A6B3A'}},'→'),document.createTextNode(' '+t)))));
+  const payBox=div({class:'pay-box'},el('b',{},'Mô hình thanh toán: '),document.createTextNode(g.pay));
+  const mainCard=card(
+    el('h3',{style:{margin:'0 0 4px',color:'#0D2B55',fontSize:'17px'}},g.seg),
+    div({style:{fontSize:'13px',color:'#6B7280',marginBottom:'16px'}},g.ability),
+    kpis,twocol,payBox);
+  // table
+  const tbody=el('tbody',{});
+  WG.forEach((x,i)=>{
+    const tr=el('tr',{style:{cursor:'pointer'}});
+    [x.seg.split(',')[0],x.pkg,x.price,x.wtp,x.ltv,x.cac,'—'].forEach((v,ci)=>{
+      const colors=['#374151','#0A7B6B','#1A4A8A','#C05000','#1A6B3A','#7A2080','#1A6B3A'];
+      tr.appendChild(el('td',{style:{color:colors[ci]}},v));
+    });
+    tr.onclick=()=>{activeW=i;render();};
+    tbody.appendChild(tr);
+  });
+  const tbl=card(
+    div({style:{fontSize:'14px',fontWeight:700,color:'#0D2B55',marginBottom:'12px'}},'Tóm tắt WTP toàn bộ nhóm khách hàng'),
+    div({style:{overflowX:'auto'}},
+      el('table',{},
+        el('thead',{},el('tr',{},...['Nhóm','Gói','Giá/tháng','WTP tối đa','LTV','CAC','LTV/CAC'].map(h=>el('th',{},h)))),
+        tbody)));
+  return div({},tabs,mainCard,tbl);
+}
+
+// RENDER
+function render(){
+  const info=SEC[persona];
+  document.getElementById('sIco').textContent=info.ico;
+  document.getElementById('sTitle').textContent=info.title;
+  document.getElementById('sSub').textContent=info.sub;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+persona));
+  const c=document.getElementById('view-'+persona);
+  c.innerHTML='';
+  let content;
+  if(persona==='patient') content=div({class:'two-panel'},buildPNav(),buildPContent());
+  else if(persona==='doctor') content=div({class:'two-panel'},buildDNav(),buildDContent());
+  else if(persona==='manager') content=div({class:'two-panel'},buildMNav(),buildMContent());
+  else if(persona==='vendor') content=buildVendor();
+  else content=buildWTP();
+  c.appendChild(content);
+}
+
+// INIT TABS
+(function(){
+  const tabs=document.getElementById('personaTabs');
+  for(const p of PERSONAS){
+    const btn=div({class:'ptab',style:{color:p.color,borderColor:p.color,background:p.id===persona?p.color:'#fff'}});
+    btn.textContent=p.label;
+    if(p.id===persona)btn.style.color='#fff';
+    btn.onclick=()=>{
+      persona=p.id;
+      document.querySelectorAll('.ptab').forEach((b,i)=>{
+        const pc=PERSONAS[i];
+        b.style.background=persona===pc.id?pc.color:'#fff';
+        b.style.color=persona===pc.id?'#fff':pc.color;
+        b.style.boxShadow=persona===pc.id?`0 4px 14px ${pc.color}44`:'none';
+      });
+      render();
+    };
+    tabs.appendChild(btn);
+  }
+})();
+render();
+</script>
+</body>
+</html>
